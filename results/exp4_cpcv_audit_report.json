@@ -1,0 +1,88 @@
+{
+  "experiment": "exp4_cpcv_feasibility_audit",
+  "python_version": "3.12.13 (main, May  8 2026, 22:41:31) [GCC 14.2.0]",
+  "platform": "Linux-6.6.138.1-1.azl3-x86_64-with-glibc2.41",
+  "skfolio_version": "0.6.0",
+  "inventory": {
+    "skfolio_version": "0.6.0",
+    "module": "skfolio.model_selection",
+    "cpcv_classes_found": [
+      "BaseCombinatorialCV",
+      "CombinatorialPurgedCV",
+      "_combinatorial"
+    ],
+    "cpcv_class_signatures": {
+      "BaseCombinatorialCV": "()",
+      "CombinatorialPurgedCV": "(n_folds: int = 10, n_test_folds: int = 8, purged_size: int = 0, embargo_size: int = 0)",
+      "_combinatorial": "signature unavailable"
+    },
+    "walk_forward_signature": "(test_size: int, train_size: int | pandas._libs.tslibs.offsets.BaseOffset | datetime.timedelta, freq: str | pandas._libs.tslibs.offsets.BaseOffset | None = None, freq_offset: pandas._libs.tslibs.offsets.BaseOffset | datetime.timedelta | None = None, previous: bool = False, expend_train: bool = False, reduce_test: bool = False, purged_size: int = 0)"
+  },
+  "doc_findings": {
+    "docstring_mentions_cpcv": [
+      {
+        "name": "BaseCombinatorialCV",
+        "keyword": "combinatorial",
+        "snippet": "Base class for all combinatorial cross-validators.\n\nImplementations must define `split` or `get_path_ids`."
+      },
+      {
+        "name": "CombinatorialPurgedCV",
+        "keyword": "combinatorial",
+        "snippet": "Combinatorial Purged Cross-Validation.\n\nProvides train/test indices to split time series data samples based on\nCombinatorial Purged Cross-Validation [1]_.\n\nCompared to `KFold`, which splits the data into `k` folds with `1` fold for the test\nset and `k - 1` folds for the training set, `CombinatorialPurgedCV` uses `k - p`\nfolds for the training set with `p > 1` being the number of test folds.\n\n`KFol"
+      },
+      {
+        "name": "WalkForward",
+        "keyword": "purge",
+        "snippet": "Walk Forward Cross-Validator.\n\nProvides train/test indices to split time series data samples using a walk-forward\nlogic.\n\nIn each split, test indices must be higher than the previous ones; therefore,\nshuffling in cross-validator is inappropriate.\n\nCompared to `sklearn.model_selection.TimeSeriesSplit`, you control the train/test\nfolds by specifying the number of training and test samples instead of"
+      },
+      {
+        "name": "cross_val_predict",
+        "keyword": "combinatorial",
+        "snippet": "Generate cross-validated `Portfolios` estimates.\n\nThe data is split according to the `cv` parameter.\nThe optimization estimator is fitted on the training set and portfolios are\npredicted on the corresponding test set.\n\nFor non-combinatorial cross-validation like `Kfold`, the output is the predicted\n:class:`~skfolio.portfolio.MultiPeriodPortfolio` where\neach :class:`~skfolio.portfolio.Portfolio` co"
+      },
+      {
+        "name": "optimal_folds_number",
+        "keyword": "combinatorial",
+        "snippet": "Find the optimal number of folds (total folds and test folds) for a target\ntraining size and a target number of test paths.\n\nWe find `x = n_folds` and `y = n_test_folds` that minimizes the below\ncost function of the relative distance from the two targets:\n\n.. math::\n       cost(x,y) = w_{f} \\times \\lvert\\frac{f(x,y)-f_{target}}{f_{target}}\\rvert + w_{g} \\times \\lvert\\frac{g(x,y)-g_{target}}{g_{tar"
+      }
+    ],
+    "example_snippets": [],
+    "cpcv_related_files": [
+      "/usr/local/lib/python3.12/site-packages/skfolio/model_selection/_combinatorial.py"
+    ]
+  },
+  "assessment": {
+    "decision": "UNDER_SPECIFIED_AND_NOT_IMPLEMENTED",
+    "is_reproducible": false,
+    "explanation": "CPCV is discussed conceptually in the paper but is under-specified for strict reproduction. The paper does not provide numeric values for k (total folds), p (test folds per draw), purge window, or embargo length. Found candidate class(es): ['BaseCombinatorialCV', 'CombinatorialPurgedCV', '_combinatorial'], but paper did not specify parameter values. Substituting arbitrary settings would violate paper fidelity. The experiment is therefore NOT implemented.",
+    "skfolio_version_inspected": "0.6.0",
+    "cpcv_classes_found_in_library": [
+      "BaseCombinatorialCV",
+      "CombinatorialPurgedCV",
+      "_combinatorial"
+    ],
+    "required_params": [
+      "n_folds_k",
+      "n_test_folds_p",
+      "purge_window",
+      "embargo_length"
+    ],
+    "recovered_params": [
+      "n_folds_k",
+      "n_test_folds_p",
+      "purge_window",
+      "embargo_length"
+    ],
+    "missing_params": [],
+    "paper_specifies_k_p_numerically": false,
+    "paper_specifies_purge_numerically": false,
+    "evidence_sources": [
+      "skfolio.model_selection module inspection",
+      "skfolio source docstring scan",
+      "skfolio package directory file scan"
+    ]
+  },
+  "implementation_plan": null,
+  "final_status": "UNDER_SPECIFIED_AND_NOT_IMPLEMENTED",
+  "conclusion": "CPCV is discussed conceptually in the paper but is under-specified for strict reproduction. The paper does not provide numeric values for k (total folds), p (test folds per draw), purge window, or embargo length. Found candidate class(es): ['BaseCombinatorialCV', 'CombinatorialPurgedCV', '_combinatorial'], but paper did not specify parameter values. Substituting arbitrary settings would violate paper fidelity. The experiment is therefore NOT implemented."
+}

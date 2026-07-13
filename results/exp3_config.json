@@ -1,0 +1,15 @@
+{
+  "experiment": "exp3_stacking_walk_forward",
+  "base_estimators": [
+    "InverseVolatility",
+    "MeanRisk(CVaR)",
+    "HierarchicalRiskParity"
+  ],
+  "final_estimator": "MeanRisk(CVaR)",
+  "benchmark": "EqualWeighted",
+  "walk_forward_train_size": 252,
+  "walk_forward_test_size": 60,
+  "n_folds_produced": 23,
+  "sample_used": "X_test (80/20 split test portion)",
+  "n_observations": 1663
+}

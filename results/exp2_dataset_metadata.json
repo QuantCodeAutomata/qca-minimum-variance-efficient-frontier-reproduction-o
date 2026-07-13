@@ -1,0 +1,21 @@
+{
+  "dataset": "skfolio_sp500_and_factors_bundled",
+  "asset_start_date": "2014-01-03",
+  "asset_end_date": "2022-12-28",
+  "factor_names": [
+    "MTUM",
+    "QUAL",
+    "SIZE",
+    "USMV",
+    "VLUE"
+  ],
+  "n_assets": 20,
+  "n_factors": 5,
+  "n_obs_total": 2263,
+  "n_train": 1810,
+  "n_test": 453,
+  "split_boundary_date": "2021-03-12",
+  "split_boundary_idx": 1810,
+  "shared_date_coverage": "2014-01-03 to 2022-12-28",
+  "aapl_present": true
+}

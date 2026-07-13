@@ -1,0 +1,40 @@
+{
+  "config": {
+    "experiment": "exp3_stacking_walk_forward",
+    "base_estimators": [
+      "InverseVolatility",
+      "MeanRisk(CVaR)",
+      "HierarchicalRiskParity"
+    ],
+    "final_estimator": "MeanRisk(CVaR)",
+    "benchmark": "EqualWeighted",
+    "walk_forward_train_size": 252,
+    "walk_forward_test_size": 60,
+    "n_folds_produced": 23,
+    "sample_used": "X_test (80/20 split test portion)",
+    "n_observations": 1663
+  },
+  "walk_forward_validation": {
+    "n_folds": 23,
+    "train_size_specified": 252,
+    "test_size_specified": 60,
+    "min_train_size": 252,
+    "max_train_size": 252,
+    "all_test_size_60": true,
+    "chronology_preserved": true,
+    "no_test_overlap": true,
+    "all_validations_passed": true
+  },
+  "stacking_metrics": {
+    "annualized_sharpe_ratio": 0.6423712406869947,
+    "annualized_mean": 0.11377568812905246,
+    "annualized_std": 0.17711827822082002,
+    "max_drawdown": 0.2990935655787397
+  },
+  "benchmark_metrics": {
+    "annualized_sharpe_ratio": 0.9515989238379954,
+    "annualized_mean": 0.19429777777521243,
+    "annualized_std": 0.2041803252483402,
+    "max_drawdown": 0.34695547386067566
+  }
+}

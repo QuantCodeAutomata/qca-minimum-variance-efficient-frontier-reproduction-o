@@ -1,0 +1,14 @@
+{
+  "experiment": "exp2_factor_model_prior",
+  "risk_measure": "VARIANCE",
+  "objective_function": "MINIMIZE_RISK",
+  "ridge_alpha": 0.1,
+  "l2_coef": 0.01,
+  "aapl_max_weight": 0.2,
+  "loading_matrix_estimator": "LoadingMatrixRegression(Ridge(alpha=0.1))",
+  "prior_estimator": "FactorModel",
+  "train_size": 1810,
+  "test_size_obs": 453,
+  "n_assets": 20,
+  "n_factors": 5
+}

@@ -1,0 +1,11 @@
+{
+  "experiment": "exp1_minimum_variance_efficient_frontier",
+  "risk_measure": "VARIANCE",
+  "objective_function": "MINIMIZE_RISK",
+  "efficient_frontier_size": 100,
+  "l2_coef": 0.01,
+  "aapl_max_weight": 0.2,
+  "train_size": 6649,
+  "test_size_obs": 1663,
+  "n_assets": 20
+}
